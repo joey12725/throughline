@@ -21,7 +21,7 @@ RUN pnpm build
 # Stage 2: the API, CLI, companion scheduler and the built interface (served under /ui/).
 # fixtures/ (the invented public twin) is part of the image so a demo install
 # can be seeded with `docker compose exec throughline python -m fixtures`.
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="Throughline" \
       org.opencontainers.image.description="Self-hosted personal data hub" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
