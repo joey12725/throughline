@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Throughline plugin: OpenAI Codex conversations (prompts, replies, reasoning summaries, tool-call metadata) from local rollout files"
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
-dependencies = ["throughline-sdk", "zstandard>=0.22"]
+dependencies = ["throughline-sdk", "zstandard>=0.26.0"]
 [project.scripts]
 throughline-codex = "throughline_codex:main"
 [build-system]

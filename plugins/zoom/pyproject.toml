@@ -3,7 +3,7 @@ name = "throughline-zoom"
 version = "0.1.0"
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
-dependencies = ["throughline-sdk", "httpx>=0.27"]
+dependencies = ["throughline-sdk", "httpx>=0.29.0"]
 [project.scripts]
 throughline-zoom = "throughline_zoom:main"
 [build-system]
