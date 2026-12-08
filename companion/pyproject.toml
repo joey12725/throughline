@@ -13,7 +13,7 @@ capture = ["mss>=9", "pillow>=10"]
 # Audio capture (microphone; loopback of what the computer plays on Windows/Linux).
 audio = ["soundcard>=0.4.3", "numpy>=1.26"]
 # Browser cookie extraction for the cookies bridge capability.
-cookies = ["yt-dlp>=2025.1.1"]
+cookies = ["yt-dlp>=2026.11.23"]
 # The desktop connectors bundled into the packaged app.
 desktop-plugins = [
     "throughline-activitywatch",
