@@ -37,7 +37,7 @@ def rms(x):
     return np.sqrt((x[np.abs(x).max(1) > 0.01] ** 2).mean())
 vo = np.zeros((N, 2))
 for k, t in TL["vo"].items():
-    x = load(f"{sys.argv[1]}/{k}.mp3")
+    x = load(f"{sys.argv[1]}/{k}.wav")
     i = int(t * SR)
     e = min(len(x), N - i)
     vo[i : i + e] += x[:e]
@@ -70,8 +70,12 @@ mu = (mu - lowmid * 0.35 * duck[:, None]) * gain[:, None]  # also carve room in 
 fx = np.zeros((N, 2))
 
 
-def put(t, x, g, p=0):
-    i = int(t * SR)
+CUES = json.load(open(here + "/../cues.json"))  # effects are placed on the picture's clock
+GRID = np.arange(len(TL["warp"])) * TL["step"]
+
+
+def put(t, x, g, p=0, peak=0.0):
+    i = max(0, int((np.interp(t + peak, TL["warp"], GRID) - peak) * SR))
     n = min(len(x), N - i)
     fx[i : i + n] += np.stack([x * (1 - p * 0.6), x * (1 + p * 0.6)], 1)[:n] * g
 
@@ -95,7 +99,7 @@ def ping(m, d=0.5):
     return (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 9) * np.minimum(1, x * 300)
 
 
-v = TL["vo"]
+v = CUES["vo"]
 
 
 def typ(t, d, n):
@@ -132,7 +136,7 @@ for t, d, g in [
     (158.2, 1.6, 0.15),
     (174, 2.0, 0.2),
 ]:
-    put(t, whoosh(d), g)
+    put(t, whoosh(d), g, peak=0.42 * d)
 for t, m in [
     (1.9 + 0.84, 74),
     (1.9 + 1.26, 78),

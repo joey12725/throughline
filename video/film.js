@@ -1,5 +1,7 @@
 import {THREE,W,H,clamp,lerp,E,p,rnd,LANES,laneZ,U,Ribbon,spark,pose,setCamera,camAt,screenPoint,panel,panels,io,draw,type} from './world.js';
-const TL=await (await fetch('timeline.json')).json(),v=TL.vo,BAR=TL.duration/TL.bars,at=k=>TL.scenes[k]*BAR;
+// The scenes run on the clock in cues.json; timeline.json maps the narration's time onto it (audio/retime.py).
+const J=async f=>(await fetch(f)).json(),TL=await J('cues.json'),RT=await J('timeline.json'),v=TL.vo,BAR=TL.duration/TL.bars,at=k=>TL.scenes[k]*BAR;
+const cue=t=>{const x=clamp(t,0,RT.duration)/RT.step,i=Math.min(Math.floor(x),RT.warp.length-2);return lerp(RT.warp[i],RT.warp[i+1],x-i)};
 const S=[],on=f=>S.push(f),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const dot=c=>`<i class="dot" style="background:${c}"></i>`,col=k=>LANES.find(l=>l[0]===k)[1];
 
@@ -199,8 +201,8 @@ on(t=>box.set(p(t,v.c2+5.9,1.6,E.io),.8*io(t,41,45.4,.1,.8)));
 {const w=panel(PM,{x:960,y:830,w:1700,d:15,html:`<div style="text-align:center"><div class="serif" style="font-size:150px;line-height:1.05">Throughline</div></div>`}),s=panel(PM,{x:960,y:952,w:1700,d:15,html:`<div style="text-align:center;font-size:44px;color:var(--ink2)">Memory your AI can check.<span class="mono gold" style="font-size:29px;margin-left:36px">github.com/joey12725/throughline</span></div>`});
  on(t=>{const e=1-p(t,181.4,.95,E.lin);w.set(p(t,v.m1-.05,.7)*e*(t<174.5?0:1),{y:(1-p(t,v.m1-.05,.9))*40});s.set(p(t,v.m1+.74,.6)*e*(t<174.5?0:1));if(t>173){U.dim.value=lerp(1,.0,p(t,174.2,1.6,E.io));U.grid.value=lerp(1,1.6,p(t,175,1))*e;if(t>181){main.u.a.value=e;head.material.opacity=e}}})}
 
-window.seek=t=>{for(const f of S)f(t);draw(t)};
+window.seek=T=>{const t=cue(T);for(const f of S)f(t);draw(t)};
 await document.fonts.load('400 20px Newsreader');await document.fonts.load('italic 400 20px Newsreader');await document.fonts.load('400 20px Geist');await document.fonts.load('400 20px JBM');
 await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
-if(new URLSearchParams(location.search).has('play')){const t0=performance.now();(function f(){seek(((performance.now()-t0)/1000+ +(new URLSearchParams(location.search).get('play')||0))%TL.duration);requestAnimationFrame(f)})()}
+if(new URLSearchParams(location.search).has('play')){const t0=performance.now();(function f(){seek(((performance.now()-t0)/1000+ +(new URLSearchParams(location.search).get('play')||0))%RT.duration);requestAnimationFrame(f)})()}
 window.ready=true;

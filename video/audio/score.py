@@ -83,7 +83,7 @@ for b in range(TL["bars"]):
         lvl = 3
     if sc["J"] <= b < sc["K"]:
         lvl = 1
-    if sc["K"] <= b < 61:
+    if sc["K"] <= b < sc["L"] - 2:
         lvl = 2
     if sc["L"] <= b < sc["M"]:
         lvl = 4
@@ -174,21 +174,21 @@ def play(b0, rf, g, o=0):
 
 
 play(0, [(4, 69, 8), (20, 66, 8), (38, 64, 8)], 0.26)
-for b in (5, 9):
+for b in (sc["B"] + 1, sc["B"] + 5):
     play(b, [(0, 66, 10), (24, 64, 8), (40, 61, 10)], 0.2)
-play(13, riff2, 0.34)
-play(18, riff, 0.2)
-play(22, riff, 0.2)
-play(26, riff[:4], 0.18)
-play(33, riff, 0.22)
-play(38, riff2, 0.34)
-play(42, riff2[:4], 0.3)
-play(44, riff2, 0.26)
-play(48, riff2, 0.26)
-play(57, riff[:6], 0.18)
-play(63, riff2, 0.36)
-play(67, riff2[:6], 0.34)
-play(70, [(0, 69, 8), (6, 73, 8), (12, 74, 30)], 0.34)
+play(sc["C"], riff2, 0.34)
+play(sc["D"], riff, 0.2)
+play(sc["E"] + 1, riff, 0.2)
+play(sc["F"] - 2, riff[:4], 0.18)
+play(sc["G"], riff, 0.22)
+play(sc["H"], riff2, 0.34)
+play(sc["H"] + 4, riff2[:4], 0.3)
+play(sc["I"], riff2, 0.26)
+play(sc["I"] + 4, riff2, 0.26)
+play(sc["K"], riff[:6], 0.18)
+play(sc["L"], riff2, 0.36)
+play(sc["L"] + 4, riff2[:6], 0.34)
+play(sc["M"], [(0, 69, 8), (6, 73, 8), (12, 74, 30)], 0.34)
 
 
 # drums
@@ -281,7 +281,7 @@ for k in kicks:
     duck[i : i + n] = np.minimum(duck[i : i + n], 1 - 0.42 * (1 - np.linspace(0, 1, n) ** 0.7))
 def sec(a, b, lo, hi):
     return np.interp(t, [a * BAR, b * BAR], [lo, hi])
-cut = np.interp(t, [0, 10, 30, 32.5, 132, 133, 157, 157.6], [700, 1100, 2600, 4200, 4200, 1500, 2400, 4600])
+cut = np.interp(t, [0, 10, sc["C"] * BAR - 2.5, sc["C"] * BAR, sc["J"] * BAR - 0.5, sc["J"] * BAR + 0.5, sc["L"] * BAR - 0.5, sc["L"] * BAR], [700, 1100, 2600, 4200, 4200, 1500, 2400, 4600])
 
 
 def sweep(x):  # block-wise moving low-pass
