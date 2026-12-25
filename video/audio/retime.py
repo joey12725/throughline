@@ -5,7 +5,6 @@ the reference reading. This lays the new reading on a 96 BPM grid and writes tim
 smooth map from new time to that clock, so every visual still lands on its word."""
 
 import json
-import math
 import os
 import re
 import sys
