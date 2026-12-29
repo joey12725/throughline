@@ -8,7 +8,7 @@ dependencies = [
     "throughline-media",
     "httpx",
     "psycopg[binary]>=3.2",
-    "pypdfium2>=5.15.2",
+    "pypdfium2>=5.16.0",
     "pillow>=13.0.0",
     "mammoth>=1.13.0",
     "openpyxl>=3.1.5",

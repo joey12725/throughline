@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Throughline source: CalDAV calendars and ICS subscription URLs"
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
-dependencies = ["throughline-sdk", "httpx", "icalendar>=6", "recurring-ical-events>=3"]
+dependencies = ["throughline-sdk", "httpx", "icalendar>=7.3.3", "recurring-ical-events>=3"]
 [project.scripts]
 throughline-caldav = "throughline_caldav:main"
 [build-system]
